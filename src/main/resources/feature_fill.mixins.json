@@ -1,0 +1,37 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.lopyluna.feature_fill.mixins",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AbstractHorseMixin",
+    "BlockBehaviourMixin",
+    "BlockMixin",
+    "BubbleColumnBlockMixin",
+    "CanSurviveFix",
+    "CustomDisplayName",
+    "EmptyPlacementBlocks",
+    "GetStateForPlacementFix",
+    "ItemEntityMixin",
+    "LiquidBlockMixin",
+    "PortalBuildFix",
+    "UpdateShapeFix",
+    "WaterloggableBlocks",
+    "blocks.BedBlockMixin",
+    "blocks.DoorBlockMixin",
+    "blocks.FlowerPotBlockMixin",
+    "blocks.PistonBaseBlockMixin",
+    "blocks.PistonMovingBlockEntityMixin",
+    "blocks.TripWireHookBlockMixin",
+    "items.ArmorStandItemMixin"
+  ],
+  "client": [
+    "client.CameraMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}
