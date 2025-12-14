@@ -8,7 +8,7 @@ import net.minecraft.world.level.material.Fluid;
 
 public class Utils {
     public static boolean hasAtLeast2FluidsAndConvertToSource(Level level, BlockPos pos, Fluid fluid) {
-        return hasAtLeast2Fluids(level, pos, fluid) && fluid.canConvertToSource(level.getFluidState(pos), level, pos);
+        return hasAtLeast2Fluids(level, pos, fluid) && fluid.getFluidType().canConvertToSource(level.getFluidState(pos), level, pos);
     }
 
     public static boolean hasAtLeast2Fluids(LevelAccessor level, BlockPos pos, Fluid fluid) {
