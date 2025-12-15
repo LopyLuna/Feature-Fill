@@ -19,8 +19,8 @@ import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-@SuppressWarnings({"unused", "removal"})
-@EventBusSubscriber(modid = FeatureFill.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
+@SuppressWarnings({"unused"})
+@EventBusSubscriber(modid = FeatureFill.MOD_ID, value = Dist.CLIENT)
 public class CameraShakingHandler {
     public static List<CameraShakeInstance> cameraShakeInstances = new ArrayList<>();
 
@@ -54,7 +54,7 @@ public class CameraShakingHandler {
         if (player == null || level == null || mc.getConnection() == null) return;
         var gui = event.getGuiGraphics();
         var font = mc.font;
-        gui.pose().pushPose();
+        gui.pose().pushMatrix();
         //gui.drawString(font, "Camera Shake: " + cameraShakeInstances.size(), 10, 10, 0xFFFFFF);
         //gui.drawString(font, "Shake Duration: " + shakeDuration, 10, 20, 0xFFFFFF);
         //gui.drawString(font, "Shake Intensity: " + shakeIntensity, 10, 30, 0xFFFFFF);
@@ -69,7 +69,7 @@ public class CameraShakingHandler {
         //gui.drawString(font, "Shake Fading: " + shakeFading, 10, 120, 0xFFFFFF);
         //gui.drawString(font, "Shake Damping: " + VELOCITY_DAMPING, 10, 130, 0xFFFFFF);
 
-        gui.pose().popPose();
+        gui.pose().popMatrix();
     }
 
     @SubscribeEvent
