@@ -15,6 +15,7 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import org.joml.Vector3f;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -23,7 +24,7 @@ import java.util.List;
 public class CameraShakingHandler {
     public static List<CameraShakeInstance> cameraShakeInstances = new ArrayList<>();
 
-    private static final Minecraft mc = Minecraft.getInstance();
+    private static @Nullable Minecraft mc = Minecraft.getInstance();
 
     public static Vector3f cameraOffset = new Vector3f(0, 0, 0);
     public static Vector3f cameraRotation = new Vector3f(0, 0, 0);
@@ -44,6 +45,10 @@ public class CameraShakingHandler {
 
     @SubscribeEvent
     public static void onRenderGuiOverlay(RenderGuiEvent.Post event) {
+        if (mc == null) {
+            mc = Minecraft.getInstance();
+            return;
+        }
         var player = mc.player;
         var level = mc.level;
         if (player == null || level == null || mc.getConnection() == null) return;
@@ -69,6 +74,10 @@ public class CameraShakingHandler {
 
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
+        if (mc == null) {
+            mc = Minecraft.getInstance();
+            return;
+        }
         var empty = cameraShakeInstances.isEmpty();
         if (shakeDuration <= 0 && !empty) {
             var shakeInstance = cameraShakeInstances.getFirst();

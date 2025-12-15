@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ArmorStandItem.class)
 public class ArmorStandItemMixin {
 
-    @Inject(method = "useOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/decoration/ArmorStand;moveTo(DDDFF)V", shift = At.Shift.AFTER))
+    @Inject(method = "useOn", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/decoration/ArmorStand;snapTo(DDDFF)V", shift = At.Shift.AFTER))
     public void useOn(UseOnContext context, CallbackInfoReturnable<InteractionResult> cir, @Local ArmorStand armorstand) {
         var player = context.getPlayer();
         armorstand.setShowArms(player == null || !player.isShiftKeyDown());

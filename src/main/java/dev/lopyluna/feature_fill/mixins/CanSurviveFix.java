@@ -17,7 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
         SnowLayerBlock.class,
         MushroomBlock.class,
         RedStoneWireBlock.class,
-        BushBlock.class,
+        VegetationBlock.class,
+        LeafLitterBlock.class,
         SugarCaneBlock.class,
         GrowingPlantBlock.class
 })

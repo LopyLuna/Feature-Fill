@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
         SnowLayerBlock.class,
         MushroomBlock.class,
         RedStoneWireBlock.class,
-        BushBlock.class,
+        VegetationBlock.class,
         SugarCaneBlock.class,
         TwistingVinesBlock.class,
         TwistingVinesPlantBlock.class,
